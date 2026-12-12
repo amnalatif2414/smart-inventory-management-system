@@ -1,22 +1,24 @@
+# build output
 build*/
 out/
 cmake-build-*/
 *.o
 *.obj
 *.exe
-test_data/
-test_bad/
+
+# editor folders
 .vscode/
 .idea/
+.vs/
 .DS_Store
 
 # scratch directories created by the test executable
 test_data/
 test_bad/
 test_missing/
+
+# working copies of the CSV files (the sample data lives in data/)
 /products.csv
 /suppliers.csv
 /transactions.csv
-/products.csv
-/suppliers.csv
-/transactions.csv
+*.csv.tmp

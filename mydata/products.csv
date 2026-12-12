@@ -1,0 +1,7 @@
+product_id,name,quantity,price,min_stock,supplier_id
+P001,Rice basmati 5kg,26,189.5,10,S001
+P002,Cooking oil 1L,12,49.9,15,S001
+P003,Sugar 1kg,15,24.9,20,S002
+P004,"Tea, black 100 bags",30,39,8,S002
+P005,Milk 1L,8,21.5,12,S003
+P006,Butter 500g,18,64.9,5,S003

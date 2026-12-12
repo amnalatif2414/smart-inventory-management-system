@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(smart_inventory_management_system VERSION 1.0.0 LANGUAGES CXX)
+project(smart_inventory_management_system VERSION 1.1.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -38,3 +38,9 @@ target_link_libraries(inventory_tests PRIVATE inventory_core)
 add_test(NAME unit_tests COMMAND inventory_tests)
 
 # (the test executable creates its own scratch directories at run time)
+
+# ---- install (Phase 3): cmake --install build --prefix <folder> -----------
+# Puts the program in <folder>/bin and the sample data in <folder>/data.
+install(TARGETS inventory RUNTIME DESTINATION bin)
+install(FILES data/products.csv data/suppliers.csv data/transactions.csv
+        DESTINATION data)
