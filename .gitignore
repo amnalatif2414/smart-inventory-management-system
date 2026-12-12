@@ -22,3 +22,4 @@ test_missing/
 /suppliers.csv
 /transactions.csv
 *.csv.tmp
+/mydata/
