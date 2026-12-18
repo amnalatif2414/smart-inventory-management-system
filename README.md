@@ -1,8 +1,5 @@
 # Smart Inventory Management System
 
-IU course DLBMINPAPCC01_E — Project: General Programming with C/C++, Task 3.
-Author: Amna Latif (9211652). Version 1.1.0 (finalization phase).
-
 ## 1. Project Overview
 
 A C++17 command-line application for managing inventory in a small retail shop.

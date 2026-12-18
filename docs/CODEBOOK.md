@@ -1,8 +1,7 @@
 # Code book
 
 Companion to the Phase 1 conceptual design. Field-by-field reference, file
-format, and the public API. Updated for the finalization phase (version 1.1.0);
-see `CHANGELOG.md` for what changed and why.
+format, and the public API.
 
 ## 1. Entities
 
