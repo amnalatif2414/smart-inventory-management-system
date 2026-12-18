@@ -10,10 +10,6 @@
 namespace inv {
 namespace {
 
-/// Currency shown next to every price and value. Prices are stored in the CSV
-/// files as plain numbers; change this one constant to use another currency.
-const char* const kCurrency = "NOK";
-
 /// Thrown when standard input is closed (Ctrl+Z / Ctrl+D or end of a piped
 /// file). Without it the prompt loops would spin forever on an empty stream.
 struct EndOfInput {};
@@ -94,7 +90,7 @@ void table(const std::vector<Product>& v) {
     if (v.empty()) { std::cout << "  (no products)\n"; return; }
     std::cout << "\n  " << std::left
               << std::setw(10) << "ID" << std::setw(26) << "NAME" << std::right
-              << std::setw(7) << "QTY" << std::setw(12) << (std::string("PRICE ") + kCurrency)
+              << std::setw(7) << "QTY" << std::setw(12) << "PRICE"
               << std::setw(6) << "MIN" << "   " << std::left << "SUPPLIER\n";
     std::cout << "  " << std::string(72, '-') << "\n";
     for (const Product& p : v)
@@ -151,7 +147,7 @@ void ConsoleUI::add_product() {
     p.product_id = ask("  Product ID (e.g. P010) : ");
     if (inv_.find_product(p.product_id)) { std::cout << "  ! " << to_message(Status::DuplicateId) << "\n"; return; }
     p.name       = ask("  Name                   : ");
-    p.price      = ask_money(std::string("  Price (") + kCurrency + ")            : ");
+    p.price      = ask_money("  Price                  : ");
     p.min_stock  = ask_int("  Minimum stock          : ", 0, Inventory::kMaxQuantity);
     p.supplier_id= ask("  Supplier ID (blank = none) : ");
     p.quantity   = 0;                       // stock arrives only through an IN movement
@@ -166,7 +162,7 @@ void ConsoleUI::edit_product() {
     std::cout << "  (press Enter to keep the value in brackets; type - to clear the supplier)\n";
     Product p = old;
     p.name        = ask_keep("  Name        ", old.name);
-    p.price       = ask_money(std::string("  Price ") + kCurrency + "   [" + money(old.price) + "] : ", &old.price);
+    p.price       = ask_money("  Price       [" + money(old.price) + "] : ", &old.price);
     p.min_stock   = ask_int("  Minimum     [" + std::to_string(old.min_stock) + "] : ", 0, Inventory::kMaxQuantity, &old.min_stock);
     p.supplier_id = ask_keep("  Supplier ID ", old.supplier_id.empty() ? "-" : old.supplier_id);
     if (p.supplier_id == "-") p.supplier_id.clear();
@@ -211,7 +207,7 @@ void ConsoleUI::stock_report() const {
     table(inv_.sorted(SortKey::Id));
     std::cout << "  Products: " << inv_.products().size()
               << "   Units on hand: " << inv_.units_on_hand()
-              << "   Stock value: " << money(inv_.stock_value()) << " " << kCurrency << "\n\n";
+              << "   Stock value: " << std::fixed << std::setprecision(2) << inv_.stock_value() << "\n\n";
 }
 
 void ConsoleUI::low_stock_report() const {

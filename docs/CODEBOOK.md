@@ -12,7 +12,7 @@ format, and the public API.
 | `product_id` | string | valid ID (see below), unique | e.g. `P001` |
 | `name` | string | non-blank, no control characters | description |
 | `quantity` | int | `0 … 1 000 000 000`, **derived** | stock on hand; changed only by a transaction |
-| `price` | double | `>= 0`, finite | unit price in NOK (Norwegian kroner); the currency is shown on screen, not stored in the file |
+| `price` | double | `>= 0`, finite | unit price |
 | `min_stock` | int | `>= 0` | low-stock threshold (low if `quantity <= min_stock`) |
 | `supplier_id` | string | empty, or the ID of an existing supplier | foreign key to Supplier |
 
